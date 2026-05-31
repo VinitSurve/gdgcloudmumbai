@@ -13,7 +13,7 @@ const SCROLL_GAIN = 1.2;
 const FRAME_SOURCES = Array.from(
   { length: TOTAL_FRAMES },
   (_, index) =>
-    `/gateway_frames/frame_${String(index + 1).padStart(3, "0")}.webp`,
+    `https://cdn.jsdelivr.net/gh/randomaiphoto/cloud-media@main/frame_${String(index + 1).padStart(3, "0")}.webp`,
 );
 
 type StoryAlignment = "left" | "center" | "right";
