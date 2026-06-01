@@ -8,7 +8,7 @@ const INTERPOLATION_FACTOR = 0.15;
 const FRAME_EPSILON = 0.01;
 const LOADING_STEP = 5;
 const DPR_CAP = 1.5;
-const SCROLL_GAIN = 1.2;
+const SCROLL_GAIN = 0.7;
 
 const FRAME_SOURCES = Array.from(
   { length: TOTAL_FRAMES },

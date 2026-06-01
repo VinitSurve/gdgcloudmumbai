@@ -100,7 +100,7 @@ export default function Home() {
       
       {!isLoading && (
   <>
-    <div data-color="#000000" data-text="#ffffff" className="w-full">
+    <div data-color="#FAFAF8" data-text="#111111" className="w-full">
       <EventsSection />
     </div>
 

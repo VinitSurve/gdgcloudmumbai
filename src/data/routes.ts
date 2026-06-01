@@ -1,0 +1,115 @@
+import type { Route } from '@/types/route';
+
+export const routes: Route[] = [
+  {
+    id: 'upcoming',
+    name: 'Upcoming Events',
+    color: '#2563EB',
+    destination: 'Panvel',
+    pathId: 'route-upcoming',
+    stations: [
+      {
+        id: 'upcoming-1',
+        name: 'Gemini Workshop',
+        type: 'minor',
+        progress: 0.24,
+        eventId: 'gemini-workshop',
+      },
+      {
+        id: 'upcoming-2',
+        name: 'AI Study Jam',
+        type: 'minor',
+        progress: 0.46,
+        eventId: 'ai-study-jam',
+      },
+      {
+        id: 'upcoming-3',
+        name: 'Cloud Summit',
+        type: 'major',
+        progress: 0.68,
+        eventId: 'cloud-summit',
+      },
+      {
+        id: 'upcoming-4',
+        name: 'Future DevFest',
+        type: 'major',
+        progress: 0.86,
+        eventId: 'future-devfest',
+      },
+    ],
+  },
+  {
+    id: 'featured',
+    name: 'Featured Events',
+    color: '#EAB308',
+    destination: 'Goregaon',
+    pathId: 'route-featured',
+    stations: [
+      {
+        id: 'featured-1',
+        name: 'Build and Grow',
+        type: 'major',
+        progress: 0.24,
+        eventId: 'build-and-grow',
+      },
+      {
+        id: 'featured-2',
+        name: 'Code the Cloud',
+        type: 'major',
+        progress: 0.46,
+        eventId: 'code-the-cloud',
+      },
+      {
+        id: 'featured-3',
+        name: 'Cloud Community Day',
+        type: 'major',
+        progress: 0.68,
+        eventId: 'cloud-community-day',
+      },
+      {
+        id: 'featured-4',
+        name: 'DevFest Mumbai',
+        type: 'major',
+        progress: 0.86,
+        eventId: 'devfest-mumbai',
+      },
+    ],
+  },
+  {
+    id: 'past',
+    name: 'Past Events',
+    color: '#DC2626',
+    destination: 'Thane',
+    pathId: 'route-past',
+    stations: [
+      {
+        id: 'past-1',
+        name: 'Workshop Series',
+        type: 'minor',
+        progress: 0.24,
+        eventId: 'workshop-series',
+      },
+      {
+        id: 'past-2',
+        name: 'Study Jam',
+        type: 'minor',
+        progress: 0.46,
+        eventId: 'study-jam',
+      },
+      {
+        id: 'past-3',
+        name: 'Community Meetup',
+        type: 'minor',
+        progress: 0.68,
+        eventId: 'community-meetup',
+      },
+      {
+        id: 'past-4',
+        name: 'Archive Events',
+        type: 'minor',
+        progress: 0.86,
+        eventId: 'archive-events',
+      },
+    ],
+  },
+];
