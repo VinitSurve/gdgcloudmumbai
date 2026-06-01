@@ -1,56 +1,77 @@
-import { useEffect, useRef } from 'react';
-import type { MutableRefObject } from 'react';
-import { motion, useMotionValue, useMotionValueEvent } from 'framer-motion';
-import type { MotionValue } from 'framer-motion';
+'use client';
+
+import { useMemo } from 'react';
+import { motion, MotionValue, useTransform } from 'framer-motion';
+import type { RefObject } from 'react';
 import type { RouteId } from '@/types/route';
 
 interface TrainProps {
-  pathRefs: MutableRefObject<Record<RouteId, SVGPathElement | null>>;
+  pathRefs: RefObject<Record<RouteId, SVGPathElement | null>>;
   routeId: RouteId;
   progress: MotionValue<number>;
 }
 
-export default function Train({ pathRefs, routeId, progress }: TrainProps) {
-  const trainX = useMotionValue(0);
-  const trainY = useMotionValue(0);
-  const trainRotate = useMotionValue(0);
-  const lengthRef = useRef(0);
-  const routeRef = useRef<RouteId>(routeId);
+export default function Train({
+  pathRefs,
+  routeId,
+  progress,
+}: TrainProps) {
+  const trainX = useTransform(progress, (value) => {
+    const path = pathRefs.current?.[routeId];
 
-  useEffect(() => {
-    routeRef.current = routeId;
-    const pathEl = pathRefs.current[routeId];
-    lengthRef.current = pathEl?.getTotalLength() ?? 0;
-    if (pathEl && lengthRef.current > 0) {
-      const value = progress.get();
-      const clamped = Math.min(Math.max(value, 0), 1);
-      const point = pathEl.getPointAtLength(lengthRef.current * clamped);
-      trainX.set(point.x);
-      trainY.set(point.y);
-    }
-  }, [routeId, pathRefs]);
+    if (!path) return 400;
 
-  useMotionValueEvent(progress, 'change', (value) => {
-    const pathEl = pathRefs.current[routeRef.current];
-    if (!pathEl) return;
+    const length = path.getTotalLength();
+    const point = path.getPointAtLength(length * value);
 
-    if (lengthRef.current === 0) {
-      lengthRef.current = pathEl.getTotalLength();
-    }
+    return point.x;
+  });
 
-    const clamped = Math.min(Math.max(value, 0), 1);
-    const length = lengthRef.current;
-    const point = pathEl.getPointAtLength(length * clamped);
-    const next = pathEl.getPointAtLength(length * Math.min(1, clamped + 0.002));
+  const trainY = useTransform(progress, (value) => {
+    const path = pathRefs.current?.[routeId];
 
-    trainX.set(point.x);
-    trainY.set(point.y);
-    trainRotate.set((Math.atan2(next.y - point.y, next.x - point.x) * 180) / Math.PI);
+    if (!path) return 90;
+
+    const length = path.getTotalLength();
+    const point = path.getPointAtLength(length * value);
+
+    return point.y;
+  });
+
+  const trainRotate = useTransform(progress, (value) => {
+    const path = pathRefs.current?.[routeId];
+
+    if (!path) return 0;
+
+    const length = path.getTotalLength();
+
+    const current = path.getPointAtLength(length * value);
+
+    const next = path.getPointAtLength(
+      Math.min(length, length * value + 2)
+    );
+
+    return (
+      (Math.atan2(next.y - current.y, next.x - current.x) * 180) /
+      Math.PI
+    );
   });
 
   return (
-    <motion.g style={{ x: trainX, y: trainY, rotate: trainRotate }} transformOrigin="center">
-      <image href="/train1.webp" width={44} height={44} x={-22} y={-22} />
+    <motion.g
+      style={{
+        x: trainX,
+        y: trainY,
+        rotate: trainRotate,
+      }}
+    >
+      <image
+        href="/train1.webp"
+        width={44}
+        height={44}
+        x={-22}
+        y={-22}
+      />
     </motion.g>
   );
 }

@@ -28,7 +28,10 @@ interface RailwayNetworkProps {
   routes: Route[];
   activeRouteId: RouteId | null;
   activeStationId: string | null;
-  svgRef: RefObject<SVGSVGElement>;
+
+  // FIXED HERE
+  svgRef: RefObject<SVGSVGElement | null>;
+
   pathRefs: MutableRefObject<Record<RouteId, SVGPathElement | null>>;
   onStationsReady: (positions: StationPositionMap) => void;
   children?: ReactNode;
@@ -61,8 +64,10 @@ export default function RailwayNetwork({
       if (!path) return;
 
       const length = path.getTotalLength();
+
       nextPositions[route.id] = route.stations.map((station, index) => {
         const point = path.getPointAtLength(length * station.progress);
+
         return {
           stationId: station.id,
           routeId: route.id,
@@ -84,8 +89,19 @@ export default function RailwayNetwork({
       className="absolute inset-0 h-full w-full"
       aria-hidden="true"
     >
-      <path d="M 220 210 L 580 210" stroke={BASE_TRACK} strokeWidth={3} fill="none" />
-      <path d="M 400 90 L 400 210" stroke={BASE_TRACK} strokeWidth={3} fill="none" />
+      <path
+        d="M 220 210 L 580 210"
+        stroke={BASE_TRACK}
+        strokeWidth={3}
+        fill="none"
+      />
+
+      <path
+        d="M 400 90 L 400 210"
+        stroke={BASE_TRACK}
+        strokeWidth={3}
+        fill="none"
+      />
 
       {routes.map((route) => (
         <path
@@ -104,18 +120,44 @@ export default function RailwayNetwork({
       {activeRouteId && (
         <path
           d={PATHS[activeRouteId]}
-          stroke={routes.find((route) => route.id === activeRouteId)?.color || '#111111'}
+          stroke={
+            routes.find((route) => route.id === activeRouteId)?.color ||
+            '#111111'
+          }
           strokeWidth={5}
           fill="none"
           strokeLinecap="round"
         />
       )}
 
-      <circle cx={400} cy={90} r={12} fill="#111111" stroke="#c5c5c5" strokeWidth={3} />
-      <text x={400} y={55} textAnchor="middle" fill="#111111" fontSize={16} fontWeight={700}>
+      <circle
+        cx={400}
+        cy={90}
+        r={12}
+        fill="#111111"
+        stroke="#c5c5c5"
+        strokeWidth={3}
+      />
+
+      <text
+        x={400}
+        y={55}
+        textAnchor="middle"
+        fill="#111111"
+        fontSize={16}
+        fontWeight={700}
+      >
         CSMT
       </text>
-      <text x={400} y={75} textAnchor="middle" fill={BASE_TEXT} fontSize={11} fontWeight={500}>
+
+      <text
+        x={400}
+        y={75}
+        textAnchor="middle"
+        fill={BASE_TEXT}
+        fontSize={11}
+        fontWeight={500}
+      >
         Mumbai Event Junction
       </text>
 
@@ -130,6 +172,7 @@ export default function RailwayNetwork({
       >
         UPCOMING
       </text>
+
       <text
         x={400}
         y={250}
@@ -141,6 +184,7 @@ export default function RailwayNetwork({
       >
         FEATURED
       </text>
+
       <text
         x={580}
         y={250}
@@ -156,6 +200,7 @@ export default function RailwayNetwork({
       {routes.map((route) =>
         positions[route.id]?.map((position) => {
           const station = route.stations[position.index];
+
           return (
             <Station
               key={station.id}

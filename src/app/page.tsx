@@ -14,8 +14,8 @@ import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
-console.log("GSAP:", gsap);
-console.log("ScrollTrigger:", ScrollTrigger);
+// console.log("GSAP:", gsap);
+// console.log("ScrollTrigger:", ScrollTrigger);
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
