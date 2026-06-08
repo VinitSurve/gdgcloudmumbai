@@ -62,15 +62,14 @@ export default function Train({
       style={{
         x: trainX,
         y: trainY,
-        rotate: trainRotate,
       }}
     >
       <image
         href="/train1.webp"
-        width={44}
-        height={44}
-        x={-22}
-        y={-22}
+        width={90}
+        height={90}
+        x={-45}
+        y={-45}
       />
     </motion.g>
   );

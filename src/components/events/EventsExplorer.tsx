@@ -11,6 +11,7 @@ import RailwayLever from './RailwayLever';
 import RailwaySignal from './RailwaySignal';
 import Train from './Train';
 import EventCard from './EventCard';
+import Image from 'next/image';
 
 const EMPTY_POSITIONS: StationPositionMap = {
   upcoming: [],
@@ -305,7 +306,7 @@ export default function EventsExplorer() {
                 </RailwayNetwork>
 
                 <div className="absolute left-1/2 top-[12%] -translate-x-1/2">
-                  <RailwaySignal status={selectedRoute ? 'green' : 'red'} />
+                  <RailwaySignal status = { selectedRoute ? "green" : "red" } />
                 </div>
 
                 <div className="absolute left-1/2 top-[24%] -translate-x-1/2">
